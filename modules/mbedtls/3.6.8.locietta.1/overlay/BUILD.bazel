@@ -1,0 +1,33 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "mbedtls",
+    srcs = glob(["library/*.c"]),
+    hdrs = glob([
+        "include/**/*.h",
+        "library/*.h",
+    ]),
+    copts = select({
+        "@rules_cc//cc/compiler:msvc-cl": [],
+        "//conditions:default": [
+            "-Wno-unused-function",
+            "-Wno-unused-parameter",
+        ],
+    }),
+    defines = select({
+        "@platforms//os:windows": [],
+        "//conditions:default": [
+            "MBEDTLS_THREADING_C",
+            "MBEDTLS_THREADING_PTHREAD",
+        ],
+    }),
+    includes = [
+        "include",
+        "library",
+    ],
+    linkopts = select({
+        "@platforms//os:windows": ["-lbcrypt"],
+        "//conditions:default": ["-lpthread"],
+    }),
+    visibility = ["//visibility:public"],
+)

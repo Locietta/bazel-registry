@@ -1,0 +1,16 @@
+{
+  "homepage": "https://libuv.org/",
+  "maintainers": [
+    {
+      "github": "Locietta",
+      "name": "Locietta"
+    }
+  ],
+  "repository": [
+    "github:libuv/libuv"
+  ],
+  "versions": [
+    "1.53.0"
+  ],
+  "yanked_versions": {}
+}

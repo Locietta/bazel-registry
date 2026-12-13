@@ -1,0 +1,12 @@
+{
+  "url": "https://github.com/nothings/stb/archive/28d546d5eb77d4585506a20480f4de2e706dff4c.tar.gz",
+  "integrity": "sha256-TvFqDhdLwziH/sWCsByiORVUZuC0gIHMJzBCmFVr7Uc=",
+  "strip_prefix": "stb-28d546d5eb77d4585506a20480f4de2e706dff4c",
+  "overlay": {
+    "BUILD.bazel": "sha256-1LzbyWSWBI4amxdCcSKliOAi7tmuWAPujKP+jR4U9EI="
+  },
+  "patch_strip": 1,
+  "patches": {
+    "stb-srgb.patch": "sha256-ebr+gLc18shxBP6xBh7cxGjK1A+2ITUvUIqCo/jiyHs="
+  }
+}

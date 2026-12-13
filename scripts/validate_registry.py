@@ -176,6 +176,41 @@ def validate_registry(root: Path) -> list[str]:
                     f"{mod_name}/{ver}/source.json defines overlay without overlay/ directory"
                 )
 
+            patches_dir = ver_dir / "patches"
+            patches_map = src.get("patches")
+            if patches_dir.is_dir():
+                patch_files = sorted(p for p in patches_dir.rglob("*") if p.is_file())
+                for p in patch_files:
+                    check_lf(
+                        p,
+                        f"{mod_name}/{ver}/patches/{p.relative_to(patches_dir).as_posix()}",
+                        errors,
+                    )
+                actual_patches = {
+                    p.relative_to(patches_dir).as_posix(): sri_sha256(p) for p in patch_files
+                }
+                if not isinstance(patches_map, dict):
+                    errors.append(
+                        f"{mod_name}/{ver}/source.json missing 'patches' object for patches/ files"
+                    )
+                    continue
+                if set(patches_map.keys()) != set(actual_patches.keys()):
+                    errors.append(
+                        f"{mod_name}/{ver}/source.json patches keys {sorted(patches_map.keys())} "
+                        f"!= patches/ files {sorted(actual_patches.keys())}"
+                    )
+                for rel, expected_sri in actual_patches.items():
+                    got_sri = patches_map.get(rel)
+                    if got_sri != expected_sri:
+                        errors.append(
+                            f"{mod_name}/{ver}/source.json patches[{rel!r}]={got_sri!r} "
+                            f"!= actual {expected_sri!r}"
+                        )
+            elif patches_map is not None:
+                errors.append(
+                    f"{mod_name}/{ver}/source.json defines patches without patches/ directory"
+                )
+
     return errors
 
 

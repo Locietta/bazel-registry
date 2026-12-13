@@ -1,0 +1,9 @@
+{
+  "url": "https://github.com/curl/curl/releases/download/curl-8_23_0/curl-8.23.0.tar.gz",
+  "integrity": "sha256-4953z6Y2cIPHdqJmR/yfYztTjAbDuqc9kxolKsj3K0k=",
+  "strip_prefix": "curl-8.23.0",
+  "overlay": {
+    "BUILD.bazel": "sha256-u2Taa9Vns5xG2VLATLeOYEoikoA0F6N7IWo2CkH+gJs=",
+    "lib/curl_config.h": "sha256-JWDvAM1NKBxS1YSkUeZYVlqQXEoVnGvZL541rtey5eU="
+  }
+}

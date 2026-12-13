@@ -1,0 +1,16 @@
+{
+  "homepage": "https://github.com/nothings/stb",
+  "maintainers": [
+    {
+      "github": "Locietta",
+      "name": "Locietta"
+    }
+  ],
+  "repository": [
+    "github:nothings/stb"
+  ],
+  "versions": [
+    "0.0.0-20241109-28d546d.locietta.1"
+  ],
+  "yanked_versions": {}
+}

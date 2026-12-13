@@ -1,4 +1,17 @@
 load("@loia//bazel:cc_modules.bzl", "cc_module_test")
+load("@rules_cc//cc:defs.bzl", "cc_test")
+
+cc_test(
+    name = "smoke_c_deps",
+    size = "small",
+    srcs = ["smoke_c_deps.c"],
+    deps = [
+        "@curl//:curl",
+        "@libuv//:libuv",
+        "@sqlite3//:sqlite3",
+        "@stb//:stb",
+    ],
+)
 
 cc_module_test(
     name = "smoke_lighter",

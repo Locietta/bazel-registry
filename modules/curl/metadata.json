@@ -1,0 +1,16 @@
+{
+  "homepage": "https://curl.se/",
+  "maintainers": [
+    {
+      "github": "Locietta",
+      "name": "Locietta"
+    }
+  ],
+  "repository": [
+    "github:curl/curl"
+  ],
+  "versions": [
+    "8.23.0.locietta.1"
+  ],
+  "yanked_versions": {}
+}
