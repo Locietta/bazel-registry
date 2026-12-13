@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pixi/*
+!.pixi/config.toml
+smoke/bazel-*
+smoke/user.bazelrc
+smoke/MODULE.bazel.lock

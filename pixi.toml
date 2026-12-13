@@ -1,0 +1,16 @@
+[workspace]
+authors = ["Locietta <locietta@gmail.com>"]
+channels = ["conda-forge"]
+name = "locietta-bazel-registry"
+platforms = ["win-64", "linux-64"]
+version = "0.1.0"
+
+[tasks]
+validate = "python scripts/validate_registry.py"
+smoke = "python scripts/smoke_test.py"
+
+[dependencies]
+python = ">=3.14"
+bazelisk = "==1.31.0"
+libuv = ">=1.52.1,<2"
+libcurl = ">=8.21.0,<9"

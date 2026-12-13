@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate registry schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python scripts/validate_registry.py
+
+  smoke:
+    name: Smoke (${{ matrix.name }})
+    needs: validate
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux release
+            os: ubuntu-latest
+            config: release
+          - name: Windows release
+            os: windows-latest
+            config: release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prefix-dev/setup-pixi@v0.10.0
+        with:
+          cache: true
+          cache-write: false
+      - name: Restore Bazel repository cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/bazel-repo
+          key: bazel-repo-${{ matrix.os }}-${{ hashFiles('smoke/.bazelversion', 'smoke/MODULE.bazel', 'smoke/.bazelrc', 'modules/**/source.json') }}
+          restore-keys: bazel-repo-${{ matrix.os }}-
+      - name: Run smoke tests
+        shell: bash
+        env:
+          MSYS_NO_PATHCONV: "1"
+        run: pixi run python scripts/smoke_test.py --config=${{ matrix.config }} --repository-cache="${{ runner.temp }}/bazel-repo"

@@ -1,0 +1,19 @@
+load("@loia//bazel:cc_modules.bzl", "cc_module_test")
+
+cc_module_test(
+    name = "smoke_lighter",
+    size = "small",
+    srcs = ["smoke_lighter.cpp"],
+    copts = [
+        "-Wall",
+        "-Wextra",
+        "-nostdinc++",
+    ],
+    deps = [
+        "@lighter//:async",
+        "@lighter//:core",
+        "@lighter//:http",
+        "@loia//:core",
+        "@loia//:text",
+    ],
+)

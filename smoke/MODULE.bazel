@@ -1,0 +1,5 @@
+module(name = "locietta_registry_smoke")
+
+bazel_dep(name = "xclang", version = "23.1.7.1", dev_dependency = True)
+bazel_dep(name = "loia", version = "0.23.0")
+bazel_dep(name = "lighter", version = "0.6.0")
