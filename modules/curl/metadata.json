@@ -10,7 +10,10 @@
     "github:curl/curl"
   ],
   "versions": [
-    "8.23.0.locietta.1"
+    "8.23.0.locietta.1",
+    "8.23.0.locietta.2"
   ],
-  "yanked_versions": {}
+  "yanked_versions": {
+    "8.23.0.locietta.1": "Missing lib/amigaos.h under Linux processwrapper-sandbox; use 8.23.0.locietta.2"
+  }
 }

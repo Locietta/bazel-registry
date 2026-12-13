@@ -30,7 +30,7 @@ common --registry=https://bcr.bazel.build/
 
 | Module | Version | Source | Notes |
 | --- | --- | --- | --- |
-| `curl` | `8.23.0.locietta.1` | `curl/curl` | Static HTTP/HTTPS + HTTP/2 (`nghttp2`) + gzip (`zlib`); Schannel on Windows, mbedTLS on POSIX (`xclang`-ready) |
+| `curl` | `8.23.0.locietta.2` | `curl/curl` | Static HTTP/HTTPS + HTTP/2 (`nghttp2`) + gzip (`zlib`); Schannel on Windows, mbedTLS on POSIX (`xclang`-ready) |
 | `libuv` | `1.53.0` | `libuv/libuv` | Static async I/O library with `xclang` MinGW and Linux flags |
 | `lighter` | `0.7.0` | `Locietta/lighter` | Pure C++23 modules (`:core`, `:async`, `:http`) on Loia 0.23.0 and hermetic `@libuv` / `@curl` (`-fno-exceptions -fno-rtti`) |
 | `mbedtls` | `3.6.8.locietta.1` | `Mbed-TLS/mbedtls` | Static TLS 1.3 / PSA crypto library with pthread locking enabled on POSIX |

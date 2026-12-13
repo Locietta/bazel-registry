@@ -1,0 +1,82 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "curl_private_includes",
+    hdrs = ["lib/curl_config.h"],
+    includes = ["lib"],
+    visibility = ["//visibility:private"],
+)
+
+cc_library(
+    name = "curl_private",
+    srcs = glob([
+        "include/curl/*.h",
+        "lib/**/*.c",
+        "lib/**/*.h",
+    ]),
+    copts = select({
+        "@rules_cc//cc/compiler:msvc-cl": [],
+        "//conditions:default": [
+            "-fvisibility=hidden",
+            "-Wno-unused-function",
+            "-Wno-unused-parameter",
+            "-Wno-sign-compare",
+        ],
+    }),
+    implementation_deps = [":curl_private_includes"],
+    includes = ["include"],
+    linkopts = select({
+        "@rules_cc//cc/compiler:msvc-cl": [
+            "-DEFAULTLIB:advapi32.lib",
+            "-DEFAULTLIB:bcrypt.lib",
+            "-DEFAULTLIB:crypt32.lib",
+            "-DEFAULTLIB:iphlpapi.lib",
+            "-DEFAULTLIB:normaliz.lib",
+            "-DEFAULTLIB:secur32.lib",
+            "-DEFAULTLIB:ws2_32.lib",
+        ],
+        "@platforms//os:windows": [
+            "-ladvapi32",
+            "-lbcrypt",
+            "-lcrypt32",
+            "-liphlpapi",
+            "-lnormaliz",
+            "-lsecur32",
+            "-lws2_32",
+        ],
+        "//conditions:default": [
+            "-lpthread",
+        ],
+    }),
+    linkstatic = True,
+    local_defines = [
+        "BUILDING_LIBCURL",
+        "CURL_STATICLIB",
+        "HAVE_CONFIG_H",
+    ] + select({
+        "@platforms//os:windows": [
+            "WIN32",
+            "_WIN32_WINNT=0x0601",
+        ],
+        "//conditions:default": [
+            "_GNU_SOURCE",
+        ],
+    }),
+    visibility = ["//visibility:private"],
+    deps = [
+        "@nghttp2//:nghttp2",
+        "@zlib//:zlib",
+    ] + select({
+        "@platforms//os:windows": [],
+        "//conditions:default": ["@mbedtls//:mbedtls"],
+    }),
+)
+
+cc_library(
+    name = "curl",
+    hdrs = glob(["include/curl/*.h"]),
+    defines = ["CURL_STATICLIB"],
+    includes = ["include"],
+    visibility = ["//visibility:public"],
+    deps = [":curl_private"],
+)
