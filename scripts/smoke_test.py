@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -36,16 +35,8 @@ def main() -> int:
         cmd.append(f"--repository_cache={args.repository_cache}")
     cmd.extend(args.targets)
 
-    env = os.environ.copy()
-    if sys.platform != "win32":
-        conda_prefix = env.get("CONDA_PREFIX")
-        if conda_prefix:
-            lib_dir = str(Path(conda_prefix) / "lib")
-            existing = env.get("LD_LIBRARY_PATH", "")
-            env["LD_LIBRARY_PATH"] = f"{lib_dir}:{existing}" if existing else lib_dir
-
     print("Running:", " ".join(cmd))
-    return subprocess.call(cmd, cwd=smoke_dir, env=env)
+    return subprocess.call(cmd, cwd=smoke_dir)
 
 
 if __name__ == "__main__":

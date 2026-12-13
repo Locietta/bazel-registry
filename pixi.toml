@@ -12,5 +12,3 @@ smoke = "python scripts/smoke_test.py"
 [dependencies]
 python = ">=3.14"
 bazelisk = "==1.31.0"
-libuv = ">=1.52.1,<2"
-libcurl = ">=8.21.0,<9"

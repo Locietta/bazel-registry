@@ -7,6 +7,4 @@ build:release -c opt
 build:asan -c fastbuild --strip=never --copt=-O1 --copt=-gline-tables-only --features=asan --features=ubsan
 test --test_output=errors
 test:asan --test_env=ASAN_OPTIONS=halt_on_error=1 --test_env=UBSAN_OPTIONS=halt_on_error=1
-test:windows --test_env=PATH
-test:linux --test_env=LD_LIBRARY_PATH
 try-import %workspace%/user.bazelrc
