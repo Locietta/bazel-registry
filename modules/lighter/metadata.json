@@ -11,7 +11,10 @@
   ],
   "versions": [
     "0.6.0",
-    "0.7.0"
+    "0.7.0",
+    "0.7.1"
   ],
-  "yanked_versions": {}
+  "yanked_versions": {
+    "0.7.0": "Depended on yanked curl 8.23.0.locietta.1; use 0.7.1"
+  }
 }
